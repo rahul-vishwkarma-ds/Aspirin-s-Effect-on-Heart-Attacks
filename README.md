@@ -1,51 +1,70 @@
-# Contingency Tables: Aspirin - The Miracle Drug? 
+# Aspirin's Effect on Heart Attacks: Contingency Tables
 
-## Project Overview
-This project examines the effects of aspirin on heart attack prevention using contingency tables and statistical methods. The study evaluates the relationship between aspirin use and heart attack occurrence by analyzing categorical data through measures like risk ratios, odds ratios, and chi-squared tests.
+**Project 3: Aspirin, the miracle drug?**
 
-## Dataset
-The dataset, **Aspirin.csv**, contains 20,021 observations from a double-blind experimental study conducted in 1993. Key features include:
-- **Group**: Participants taking either aspirin or a placebo.
-- **HeartAttack**: Indicates whether a participant had a heart attack (`Yes` or `No`).
-- **Smoking**: Participant smoking status (`Smoker` or `Non-Smoker`).
-- **Age**: Participant's age categorized into six groups (`61`, `62`, ..., `65`).
+This repository contains a descriptive and inferential statistical analysis project completed for the **Case Studies I** course at **TU Dortmund, Department of Statistics**. The study investigates the effect of regular aspirin consumption on the prevention of heart attacks.
 
-## Objectives
-1. Analyze the distribution of heart attack occurrence across groups.
-2. Evaluate the strength of the association between aspirin use and heart attack prevention using:
-   - **Risk Ratio (RR)**
-   - **Odds Ratio (OR)**
-3. Test the independence between aspirin use and heart attack occurrence using the chi-squared test.
+## 📌 Project Overview
+The dataset originates from an unpublished double-blind experimental study conducted in 1993. Over a period of five years, male participants were randomly given either an aspirin tablet or a placebo every two days. 
 
-## Statistical Methods
-- **Two-way contingency tables**: To represent the joint distribution of categorical variables.
-- **Risk Ratio (RR)**: Measures the relative risk of heart attacks in aspirin vs. placebo groups.
-- **Odds Ratio (OR)**: Compares the odds of heart attacks between aspirin and placebo groups.
-- **Chi-squared test**: Tests the independence of categorical variables.
+The primary goal of the analysis is to form 2x2 contingency tables to test for the independence of categorical variables and calculate the strength of associations (Risk Ratio and Odds Ratio) between taking aspirin and suffering a heart attack.
 
-## Key Findings
-1. **Risk and Odds**: 
-   - Aspirin reduces the risk of heart attacks by nearly **58%**.
-   - Odds of heart attacks for aspirin users are approximately **40%** of the odds for placebo users.
-2. **Chi-squared Test**:
-   - A strong dependency exists between aspirin intake and heart attack prevention, with a p-value < 2.2e-16.
-3. **Additional Insights**:
-   - Smokers have a significantly higher rate of heart attacks compared to non-smokers.
-   - Age does not significantly influence heart attack rates.
+## 📊 Dataset & Variables
+The dataset (`Aspirin.csv`) contains 20,021 observations across four categorical variables:
+- `Group`: Treatment group ("Aspirin" or "Placebo")
+- `HeartAttack`: Did the participant suffer a heart attack? ("Yes" or "No")
+- `Smoking`: Is the participant a smoker? ("Smoker" or "Non-Smoker")
+- `Age`: Age of the participant (61, 62, 63, 64, 65)
 
-## Tools and Libraries
-The analysis was conducted using **R** with the following libraries:
-- `epitools`: Handling contingency tables
-- `dplyr`: Data manipulation
-- `ggplot2`: Data visualization
+*(Note: Ensure `Aspirin.csv` is placed in the `data/raw/` folder before running the analysis script).*
 
+## 🎯 Key Research Questions
+1. **Distribution:** How does the distribution of heart attacks vary among different treatment groups, smoking habits, and age groups?
+2. **Measures of Association:** What is the Risk Ratio (RR) and Odds Ratio (OR) of suffering a heart attack when taking aspirin versus a placebo?
+3. **Chi-Squared Test:** Is there a statistically significant dependency between taking aspirin and preventing heart attacks?
 
+## 📂 Repository Structure
+This project follows a standard R Data Science project structure:
 
-*Summary* 
-- Analyzed contingency tables to compare heart attack incidence between aspirin and placebo groups.
+```text
+.
+├── .git/
+├── .gitignore
+├── Aspirin-s-Effect-on-Heart-Attacks.Rproj   # RStudio Project File
+├── README.md                                 # Project documentation
+├── analysis/
+│   └── Project_3.Rmd                         # Main RMarkdown analysis script
+├── data/
+│   └── raw/
+│       └── [Place Aspirin.csv here]          # Dataset (currently not tracked)
+├── R/                                        # Reserved for R helper functions
+├── references/                               # Bibliography
+└── reports/                                  # Generated reports and task instructions
+    ├── Project_3.pdf
+    └── Report_Project_3_Contingency_Tables_Final.pdf
+```
 
-- Found aspirin users had nearly half the heart attack rate (2.3% vs 5.6%) compared to placebo.
+## 🛠️ Technologies & Libraries Used
+- **Language:** R
+- **Environment:** RStudio
+- **Key Packages:**
+  - `dplyr` (Data manipulation)
+  - `ggplot2` (Data visualization, Bar plots)
+  - `epitools` (Calculating Risk Ratios and Odds Ratios)
 
-- Estimated a Risk Ratio of 0.42 and Odds Ratio of 0.40, indicating a ~58–60% reduction in risk and odds.
+## 🚀 How to Run the Analysis
+1. Clone the repository to your local machine.
+2. Ensure you have the `Aspirin.csv` file and place it inside the `data/raw/` directory.
+3. Open `Aspirin-s-Effect-on-Heart-Attacks.Rproj` in RStudio to set the project root.
+4. Install required libraries:
+   ```R
+   install.packages(c("dplyr", "ggplot2", "epitools"))
+   ```
+5. Open the notebook inside the `analysis/` folder.
+6. Click **Knit** to execute the statistical tests and generate the HTML/PDF reports.
 
-- Performed a chi-squared test (p < 2.2×10⁻¹⁶), confirming a significant association between aspirin use and reduced heart attack incidence.
+## 👨‍💻 Author
+**Rahul Ramesh Vishwkarma**  
+*TU Dortmund University*  
+*Matriculation Number: 236862*  
+*Group: 17*

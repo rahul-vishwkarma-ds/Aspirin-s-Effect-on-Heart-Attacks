@@ -9,10 +9,7 @@ date: "2024-05-15"
 
 ```{r setup, include=TRUE}
 
-rm(list = ls())
-
-# directory
-setwd("C:/Users/rahul/OneDrive/Desktop/Notes/SS-24/ICS/Project_3")
+# It is best practice to avoid setwd() and rm(list = ls()) in RMarkdown
 
 # Load required libraries
 library(dplyr)
@@ -21,7 +18,7 @@ library(epitools)
 
 
 # Load the dataset
-dataset <- read.csv("Aspirin.csv", sep=";", header=TRUE)[,-1]
+dataset <- read.csv("../data/raw/Aspirin.csv", sep=";", header=TRUE)[,-1]
 
 names(dataset)[3] <- "Smoking"
 
