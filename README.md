@@ -5,7 +5,7 @@
 This repository contains a descriptive and inferential statistical analysis project completed for the **Case Studies I** course at **TU Dortmund, Department of Statistics**. The study investigates the effect of regular aspirin consumption on the prevention of heart attacks.
 
 ## 📌 Project Overview
-The dataset originates from an unpublished double-blind experimental study conducted in 1993. Over a period of five years, male participants were randomly given either an aspirin tablet or a placebo every two days. 
+The dataset originates from an unpublished double-blind experimental study conducted in 1993. Over a period of five years, 20,021 male participants were randomly given either an aspirin tablet or a placebo every two days. 
 
 The primary goal of the analysis is to form 2x2 contingency tables to test for the independence of categorical variables and calculate the strength of associations (Risk Ratio and Odds Ratio) between taking aspirin and suffering a heart attack.
 
@@ -41,6 +41,7 @@ This project follows a standard R Data Science project structure:
 ├── references/                               # Bibliography
 └── reports/                                  # Generated reports and task instructions
     ├── Project_3.pdf
+    ├── project_3_eng.pdf
     └── Report_Project_3_Contingency_Tables_Final.pdf
 ```
 
