@@ -1,0 +1,4 @@
+adjust_for: []
+test: pearson
+alpha: 0.05
+level: 0.95
