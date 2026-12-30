@@ -62,3 +62,10 @@ test_that("KEY=VALUE is read as YAML", {
   expect_identical(parse_changes(NULL), list())
   expect_error(parse_changes("alpha"), "KEY=VALUE")
 })
+
+test_that("the lock file has every package that DESCRIPTION names, also those for tests and notebooks", {
+  fields <- read.dcf(file.path(project_root(), "DESCRIPTION"), c("Imports", "Suggests"))
+  packages <- trimws(unlist(strsplit(fields, ",")))
+  locked <- names(jsonlite::read_json(file.path(project_root(), "renv.lock"))$Packages)
+  expect_equal(setdiff(packages, locked), character(0))
+})
