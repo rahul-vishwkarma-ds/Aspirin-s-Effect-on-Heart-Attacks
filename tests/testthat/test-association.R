@@ -56,6 +56,16 @@ test_that("the homogeneity test sees equal and different strata", {
   expect_null(homogeneity_test(one))
 })
 
+test_that("the same test for the differences: per 100 men, not relative", {
+  expect_equal(homogeneity_test(strata_of(c(10, 100, 20, 100), c(20, 100, 30, 100)), "difference")$p, 1)
+  expect_lt(homogeneity_test(strata_of(c(10, 1000, 20, 1000), c(200, 1000, 400, 1000)), "difference")$p, 1e-6)
+  # by hand: gap 0.00743 between the differences of smokers and non-smokers, standard error 0.00845
+  smoking <- strata_of(c(157, 8518, 340, 7474), c(75, 1469, 219, 2560))
+  expect_equal(homogeneity_test(smoking, "difference")$p, 0.3793, tolerance = 1e-3)
+  expect_equal(analyze_strata(smoking, "mantel_haenszel", 0.05, 0.95)$homogeneity_difference$p, 0.3793, tolerance = 1e-3)
+  expect_null(homogeneity_test(strata_of(c(10, 100, 20, 100), c(0, 50, 0, 50)), "difference"))
+})
+
 test_that("a stratum without attacks or with one group has no ratio, but the adjusted one still works", {
   strata <- strata_of(c(10, 100, 20, 100), c(0, 50, 0, 50), c(3, 40, 0, 0))
   result <- analyze_strata(strata, "mantel_haenszel", alpha = 0.05, level = 0.95)

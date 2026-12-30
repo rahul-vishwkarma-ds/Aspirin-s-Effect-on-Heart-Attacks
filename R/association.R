@@ -35,6 +35,7 @@ analyze_strata <- function(strata, test, alpha, level) {
     test = c(list(name = test), test_result),
     significant = test_result$p < alpha,
     homogeneity = homogeneity_test(strata),
+    homogeneity_difference = homogeneity_test(strata, "difference"),
     strata = cbind(strata, own_ratios(strata, level))
   )
 }
@@ -118,13 +119,22 @@ association_test <- function(strata, test) {
   list(statistic = statistic, df = 1, p = stats::pchisq(statistic, 1, lower.tail = FALSE))
 }
 
-#' Is the risk ratio the same in all strata? NULL if fewer than two strata have a ratio.
-homogeneity_test <- function(strata) {
+#' Is the effect the same in all strata: the risk ratio, or the difference of the risks? NULL if fewer than two strata
+#' have attacks in both groups.
+homogeneity_test <- function(strata, measure = c("ratio", "difference")) {
+  measure <- match.arg(measure)
   s <- strata[strata$aspirin_attacks > 0 & strata$placebo_attacks > 0, ]
   if (nrow(s) < 2) return(NULL)
-  log_ratio <- log((s$aspirin_attacks / s$aspirin_n) / (s$placebo_attacks / s$placebo_n))
-  weight <- 1 / (1 / s$aspirin_attacks - 1 / s$aspirin_n + 1 / s$placebo_attacks - 1 / s$placebo_n)
-  statistic <- sum(weight * (log_ratio - sum(weight * log_ratio) / sum(weight))^2)
+  p1 <- s$aspirin_attacks / s$aspirin_n
+  p0 <- s$placebo_attacks / s$placebo_n
+  if (measure == "ratio") {
+    value <- log(p1 / p0)
+    weight <- 1 / (1 / s$aspirin_attacks - 1 / s$aspirin_n + 1 / s$placebo_attacks - 1 / s$placebo_n)
+  } else {
+    value <- p0 - p1
+    weight <- 1 / (p1 * (1 - p1) / s$aspirin_n + p0 * (1 - p0) / s$placebo_n)
+  }
+  statistic <- sum(weight * (value - sum(weight * value) / sum(weight))^2)
   df <- nrow(s) - 1
   list(statistic = statistic, df = df, p = stats::pchisq(statistic, df, lower.tail = FALSE))
 }

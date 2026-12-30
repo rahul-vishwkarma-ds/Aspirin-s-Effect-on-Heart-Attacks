@@ -61,6 +61,8 @@ test_that("KEY=VALUE is read as YAML", {
   expect_identical(parse_changes("adjust_for=[]"), list(adjust_for = character()))
   expect_identical(parse_changes(NULL), list())
   expect_error(parse_changes("alpha"), "KEY=VALUE")
+  expect_error(parse_changes("adjust_for="), "adjust_for has no value.*adjust_for=\\[\\]")
+  expect_error(parse_changes("adjust_for=null"), "has no value")
 })
 
 test_that("the lock file has every package that DESCRIPTION names, also those for tests and notebooks", {

@@ -16,3 +16,6 @@ Rplots.pdf
 .idea/
 .vscode/
 .DS_Store
+
+# Repeated runs: run_hypothesis.R --out repeat
+/repeat/

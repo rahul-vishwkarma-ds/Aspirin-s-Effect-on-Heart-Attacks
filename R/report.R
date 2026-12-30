@@ -108,7 +108,7 @@ main_findings <- function(counts, metrics) {
     c("Age changes nothing.",
       paste0("Adjusted for smoking and age, the risk ratio is ", number(metrics$check$risk_ratio$estimate, 3), " instead of ",
              number(main$risk_ratio$estimate, 3), ". Both groups have the same ages, and between 61 and 65 years the share of heart ",
-             "attacks does not depend on age (p = ", p_value(counts$p_attacks_by_age), ").")),
+             "attacks shows no sign of depending on age (p = ", p_value(counts$p_attacks_by_age), ").")),
     c("Is it worth taking aspirin? The data answer only half of this question.",
       paste0("If the difference comes from aspirin, about ", number(main$risks$needed_to_treat$estimate, 0), " men (",
              range_text(main$risks$needed_to_treat, 0), ") have to take it for five years to avoid one heart attack. The other half is ",
@@ -130,12 +130,13 @@ strata_findings <- function(main) {
   s <- main$strata
   list(
     c("\"Adjusted\" does not change the data.",
-      paste("No participant is removed or weighted by hand. Both rows of the table are compared by themselves and then",
-            "averaged, so a smoker is never compared with a non-smoker.")),
-    c("Relative to their risk, smokers benefit less; per 100 men, a little more.",
+      paste("No participant is removed. The risk ratio is calculated for each row of the table, and the two are combined into one, so a",
+            "smoker is never compared with a non-smoker. Non-smokers count more, because there are more of them.")),
+    c("Relative to their risk, the difference is smaller for smokers; per 100 men, it is about the same.",
       paste0("The risk ratios ", number(s$risk_ratio[1]), " and ", number(s$risk_ratio[2]), " differ (p = ", p_value(main$homogeneity$p),
-             "). But smokers start from a higher risk, so there are ", number(100 * s$difference[2], 1), " fewer attacks per 100 smokers and ",
-             number(100 * s$difference[1], 1), " per 100 non-smokers. The adjusted risk ratio is an average of both."))
+             "). But smokers start from a higher risk: with aspirin there were ", number(100 * s$difference[2], 1), " fewer attacks per 100 ",
+             "smokers and ", number(100 * s$difference[1], 1), " fewer per 100 non-smokers. This gap can be chance (p = ",
+             p_value(main$homogeneity_difference$p), ")."))
   )
 }
 
@@ -155,8 +156,9 @@ changes <- function(counts, metrics) {
       paste0("The table of aspirin and heart attacks was missing, the effect of age was not tested, and the question whether ",
              "aspirin is worth it was not answered.")),
     c("Unclear parts.",
-      paste0("The bar charts showed shares of all participants instead of rates. The confidence interval was explained as a range with a ",
-             "95 % probability; the 95 % belong to the method, not to one interval.")),
+      paste0("The bar charts showed shares of all participants instead of rates. The confidence interval was explained as a range that ",
+             "holds the true value with a probability of 95 %. The 95 % belong to the method: it gives an interval with the true value in ",
+             "95 % of repeated studies.")),
     c("The results of the report are reproduced:",
       paste0("risk ratio ", number(report$risk_ratio$estimate, 3), ", odds ratio ", number(report$odds_ratio$estimate, 3),
              ", chi-squared statistic ", number(report$test$statistic, 2), "."))

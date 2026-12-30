@@ -76,6 +76,7 @@ parse_changes <- function(items) {
     key <- sub("=.*", "", item)
     if (!grepl("=", item, fixed = TRUE) || key == "") stop("expected KEY=VALUE, got ", item, call. = FALSE)
     value <- yaml::yaml.load(sub("^[^=]*=", "", item))
+    if (is.null(value)) stop(key, " has no value. No adjustment is written adjust_for=[]", call. = FALSE)
     changes[[key]] <- if (is.list(value) && length(value) == 0) character() else value
   }
   changes
