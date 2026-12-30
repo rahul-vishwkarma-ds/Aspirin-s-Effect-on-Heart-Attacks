@@ -1,0 +1,175 @@
+{
+  "risk_ratio": {
+    "estimate": 0.46343355389753,
+    "low": 0.398955435626381,
+    "high": 0.538332454452947
+  },
+  "odds_ratio": {
+    "estimate": 0.447768240970482,
+    "low": 0.382788334056314,
+    "high": 0.523778756518488
+  },
+  "risks": {
+    "aspirin": 0.0249820057054732,
+    "placebo": 0.0535601278231016,
+    "difference": {
+      "estimate": 0.0285781221176284,
+      "low": 0.0231651135756237,
+      "high": 0.033991130659633
+    },
+    "needed_to_treat": {
+      "estimate": 34.991802326408,
+      "low": 29.4194391476237,
+      "high": 43.168361628595
+    }
+  },
+  "test": {
+    "name": "mantel_haenszel",
+    "statistic": 107.115139637114,
+    "df": 1,
+    "p": 4.2004292175117e-25
+  },
+  "significant": true,
+  "homogeneity": {
+    "statistic": 13.1630140123038,
+    "df": 9,
+    "p": 0.155367723186631
+  },
+  "homogeneity_difference": {
+    "statistic": 6.85826678363653,
+    "df": 9,
+    "p": 0.651873073208766
+  },
+  "strata": [
+    {
+      "stratum": "Smoker: No, Age: 61",
+      "aspirin_attacks": 25,
+      "aspirin_n": 1672,
+      "placebo_attacks": 72,
+      "placebo_n": 1501,
+      "aspirin_risk": 0.0149521531100478,
+      "placebo_risk": 0.0479680213191206,
+      "difference": 0.0330158682090727,
+      "risk_ratio": 0.311710858585859,
+      "low": 0.198831820420894,
+      "high": 0.488672583466035
+    },
+    {
+      "stratum": "Smoker: No, Age: 62",
+      "aspirin_attacks": 29,
+      "aspirin_n": 1712,
+      "placebo_attacks": 66,
+      "placebo_n": 1453,
+      "aspirin_risk": 0.0169392523364486,
+      "placebo_risk": 0.0454232622161046,
+      "difference": 0.028484009879656,
+      "risk_ratio": 0.3729202067403,
+      "low": 0.242340075493299,
+      "high": 0.573860845393165
+    },
+    {
+      "stratum": "Smoker: No, Age: 63",
+      "aspirin_attacks": 37,
+      "aspirin_n": 1716,
+      "placebo_attacks": 72,
+      "placebo_n": 1507,
+      "aspirin_risk": 0.0215617715617716,
+      "placebo_risk": 0.0477770404777704,
+      "difference": 0.0262152689159988,
+      "risk_ratio": 0.451299857549858,
+      "low": 0.30544248767203,
+      "high": 0.666808219697368
+    },
+    {
+      "stratum": "Smoker: No, Age: 64",
+      "aspirin_attacks": 36,
+      "aspirin_n": 1767,
+      "placebo_attacks": 65,
+      "placebo_n": 1530,
+      "aspirin_risk": 0.0203735144312394,
+      "placebo_risk": 0.042483660130719,
+      "difference": 0.0221101456994796,
+      "risk_ratio": 0.479561185843019,
+      "low": 0.321009812536731,
+      "high": 0.716423367715116
+    },
+    {
+      "stratum": "Smoker: No, Age: 65",
+      "aspirin_attacks": 30,
+      "aspirin_n": 1651,
+      "placebo_attacks": 65,
+      "placebo_n": 1483,
+      "aspirin_risk": 0.0181708055723804,
+      "placebo_risk": 0.0438300741739717,
+      "difference": 0.0256592686015913,
+      "risk_ratio": 0.414573917905232,
+      "low": 0.270525443569382,
+      "high": 0.635324837248493
+    },
+    {
+      "stratum": "Smoker: Yes, Age: 61",
+      "aspirin_attacks": 11,
+      "aspirin_n": 286,
+      "placebo_attacks": 49,
+      "placebo_n": 494,
+      "aspirin_risk": 0.0384615384615385,
+      "placebo_risk": 0.0991902834008097,
+      "difference": 0.0607287449392713,
+      "risk_ratio": 0.387755102040816,
+      "low": 0.204971074427859,
+      "high": 0.733537742232026
+    },
+    {
+      "stratum": "Smoker: Yes, Age: 62",
+      "aspirin_attacks": 23,
+      "aspirin_n": 306,
+      "placebo_attacks": 47,
+      "placebo_n": 520,
+      "aspirin_risk": 0.0751633986928105,
+      "placebo_risk": 0.0903846153846154,
+      "difference": 0.0152212166918049,
+      "risk_ratio": 0.831595049367265,
+      "low": 0.515430630252693,
+      "high": 1.34169427570322
+    },
+    {
+      "stratum": "Smoker: Yes, Age: 63",
+      "aspirin_attacks": 14,
+      "aspirin_n": 265,
+      "placebo_attacks": 37,
+      "placebo_n": 501,
+      "aspirin_risk": 0.0528301886792453,
+      "placebo_risk": 0.0738522954091816,
+      "difference": 0.0210221067299363,
+      "risk_ratio": 0.715349311575727,
+      "low": 0.393890187248792,
+      "high": 1.29915558736335
+    },
+    {
+      "stratum": "Smoker: Yes, Age: 64",
+      "aspirin_attacks": 15,
+      "aspirin_n": 305,
+      "placebo_attacks": 41,
+      "placebo_n": 505,
+      "aspirin_risk": 0.0491803278688525,
+      "placebo_risk": 0.0811881188118812,
+      "difference": 0.0320077909430287,
+      "risk_ratio": 0.605757696921231,
+      "low": 0.341170086599134,
+      "high": 1.0755409157851
+    },
+    {
+      "stratum": "Smoker: Yes, Age: 65",
+      "aspirin_attacks": 12,
+      "aspirin_n": 307,
+      "placebo_attacks": 45,
+      "placebo_n": 540,
+      "aspirin_risk": 0.0390879478827362,
+      "placebo_risk": 0.0833333333333333,
+      "difference": 0.0442453854505972,
+      "risk_ratio": 0.469055374592834,
+      "low": 0.252028968371742,
+      "high": 0.872966888908998
+    }
+  ]
+}

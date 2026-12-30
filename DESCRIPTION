@@ -1,0 +1,18 @@
+Package: aspirinrisk
+Title: Aspirin and Heart Attacks, Adjusted for Smoking
+Version: 0.1.0
+Author: Rahul Vishwkarma
+Description: Risk ratio, odds ratio and number needed to treat for aspirin against a placebo in 20,021 men, adjusted
+    for smoking with the method of Mantel and Haenszel. Settings in YAML files, one plan with one folder per run, and
+    records from which every reported number comes.
+Depends: R (>= 4.3)
+Imports:
+    ggplot2,
+    jsonlite,
+    yaml
+Suggests:
+    knitr,
+    pkgload,
+    testthat,
+    withr
+Encoding: UTF-8

@@ -1,0 +1,114 @@
+# 2. Results
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(message = FALSE, dpi = 160, fig.path = "figures/02_results_", comment = "")
+```
+
+All tables and figures of the three runs, read from the records in
+[`experiments/01_aspirin_effect`](../experiments/01_aspirin_effect/hypothesis.yaml). The data are described in [`01_data.md`](01_data.md).
+This page is made from [`02_results.Rmd`](02_results.Rmd) by `Rscript scripts/render_notebooks.R`.
+
+```{r}
+pkgload::load_all("..", quiet = TRUE)
+
+folder <- file.path(read_settings("paths")$experiments, "01_aspirin_effect")
+labels <- c(r01_adjusted_smoking = "**Adjusted for smoking (main result)**", r02_report = "Report of 2024, not adjusted",
+            r03_adjusted_smoking_age = "Adjusted for smoking and age (check)")
+runs <- lapply(names(labels), function(label) read_run(file.path(folder, label))$metrics)
+names(runs) <- names(labels)
+main <- runs$r01_adjusted_smoking
+
+interval <- function(x, digits = 2) {
+  number <- paste0("%.", digits, "f")
+  sprintf(paste0(number, " (", number, " to ", number, ")"), x$estimate, x$low, x$high)
+}
+percent <- function(x, digits = 1) sprintf(paste0("%.", digits, "f %%"), 100 * x)
+```
+
+## The three runs
+
+```{r}
+overview <- do.call(rbind, lapply(names(runs), function(label) {
+  m <- runs[[label]]
+  data.frame(Run = labels[[label]], `Risk ratio` = interval(m$risk_ratio), `Odds ratio` = interval(m$odds_ratio),
+             `Risk with aspirin` = percent(m$risks$aspirin), `Risk with placebo` = percent(m$risks$placebo),
+             `Needed to treat` = interval(m$risks$needed_to_treat, 0), p = sprintf("%.0e", m$test$p), check.names = FALSE)
+}))
+knitr::kable(overview, align = "lrrrrrr")
+```
+
+In brackets: 95 % confidence intervals.
+
+- **Risk ratio**: risk with aspirin divided by risk with placebo. Below 1, aspirin is better. `r sprintf("%.2f", main$risk_ratio$estimate)`
+  means a risk that is `r sprintf("%.0f", 100 * (1 - main$risk_ratio$estimate))` % lower.
+- **Odds ratio**: the same comparison with odds (men with a heart attack divided by men without). It is close to the risk ratio here,
+  because heart attacks are rare.
+- **Needed to treat**: how many men have to take aspirin for five years to avoid one heart attack.
+- **p**: test of "aspirin makes no difference"; Mantel-Haenszel for the adjusted runs, Pearson's chi-squared test for the report.
+
+```{r risk_ratios, fig.width = 8.5, fig.height = 2.4, fig.cap = "Risk ratios with 95 % intervals"}
+plot_risk_ratios(summary_rows(main, runs$r02_report))
+```
+
+## What "adjusted for smoking" means
+
+No participant is changed or removed. The comparison is only made within smokers and within non-smokers, and the two results are then
+put together. So a smoker is never compared with a non-smoker.
+
+**Step 1: compare within each part.**
+
+```{r}
+strata <- main$strata
+knitr::kable(data.frame(
+  Part = c("Non-smokers", "Smokers"),
+  `Aspirin: attacks / men` = paste(strata$aspirin_attacks, "/", strata$aspirin_n),
+  `Placebo: attacks / men` = paste(strata$placebo_attacks, "/", strata$placebo_n),
+  `Risk with aspirin` = percent(strata$aspirin_risk, 2), `Risk with placebo` = percent(strata$placebo_risk, 2),
+  `Risk ratio` = sprintf("%.2f (%.2f to %.2f)", strata$risk_ratio, strata$low, strata$high), check.names = FALSE), align = "lrrrrr")
+```
+
+**Step 2: use the same mixture of smokers and non-smokers for both groups.** Of all men, `r percent(sum(strata$aspirin_n[2], strata$placebo_n[2]) / sum(strata$aspirin_n, strata$placebo_n))`
+smoke. With this share in both groups, the risks are:
+
+```{r}
+men <- strata$aspirin_n + strata$placebo_n
+share <- men / sum(men)
+c(aspirin = sum(share * strata$aspirin_risk), placebo = sum(share * strata$placebo_risk))
+```
+
+These are the risks in the first table. The risk ratio after Mantel and Haenszel does the same with other weights, which are more exact
+when some parts are small. So `r sprintf("%.3f", main$risk_ratio$estimate)` is not exactly the quotient of the two risks
+(`r sprintf("%.3f", main$risks$aspirin / main$risks$placebo)`).
+
+Without the adjustment, aspirin looks a little better, because fewer men in the aspirin group smoke:
+`r sprintf("%.2f", runs$r02_report$risk_ratio$estimate)` instead of `r sprintf("%.2f", main$risk_ratio$estimate)`.
+
+## Is the difference the same for smokers and non-smokers?
+
+- **Relative to their risk**: smaller for smokers. The risk ratio is `r sprintf("%.2f", strata$risk_ratio[2])` for smokers and
+  `r sprintf("%.2f", strata$risk_ratio[1])` for non-smokers (test for equal ratios: p = `r sprintf("%.3f", main$homogeneity$p)`).
+- **Per 100 men**: about the same. Smokers have a higher risk, so with aspirin there were `r sprintf("%.1f", 100 * strata$difference[2])` fewer
+  attacks per 100 smokers and `r sprintf("%.1f", 100 * strata$difference[1])` fewer per 100 non-smokers. This gap can be chance (test for equal
+  differences: p = `r sprintf("%.2f", main$homogeneity_difference$p)`).
+
+The adjusted risk ratio lies between both parts, closer to the non-smokers, because there are more of them.
+
+## Does age change anything?
+
+No. With smoking and age, the risk ratio is `r sprintf("%.3f", runs$r03_adjusted_smoking_age$risk_ratio$estimate)` instead of
+`r sprintf("%.3f", main$risk_ratio$estimate)`. The ten parts are small, so their own intervals are wide:
+
+```{r strata, fig.width = 8, fig.height = 4.5, fig.cap = "Risk ratios for every combination of smoking and age"}
+plot_risk_ratios(risk_ratio_rows(runs$r03_adjusted_smoking_age))
+```
+
+## The result of the report
+
+The report of 2024 compares the two groups directly. The run `r02_report` gives the same numbers from the raw file: risk ratio
+`r interval(runs$r02_report$risk_ratio, 3)`, odds ratio `r interval(runs$r02_report$odds_ratio, 3)`, chi-squared statistic
+`r sprintf("%.2f", runs$r02_report$test$statistic)`.
+
+## Is it worth taking aspirin?
+
+The data answer only half of the question. If the difference comes from aspirin, about `r round(main$risks$needed_to_treat$estimate)` men
+have to take it for five years to avoid one heart attack. Whether that is worth it depends on the side effects, and these were not recorded.

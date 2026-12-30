@@ -1,0 +1,86 @@
+# 1. The data
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(message = FALSE, dpi = 160, fig.path = "figures/01_data_", comment = "")
+```
+
+What is in the file, is it complete, and are the two groups comparable? The results are in
+[`02_results.md`](02_results.md). This page is made from [`01_data.Rmd`](01_data.Rmd) by `Rscript scripts/render_notebooks.R`.
+
+```{r}
+pkgload::load_all("..", quiet = TRUE)
+
+data <- load_data(read_settings("paths")$data)
+counts <- data_summary(data)
+percent <- function(x, digits = 1) sprintf(paste0("%.", digits, "f %%"), 100 * x)
+```
+
+## Variables
+
+One row per participant, `r format(nrow(data), big.mark = ",")` men. The assignment describes an unpublished study from 1993: one
+tablet every two days for five years, aspirin or placebo, given out at random. It names no source, so none of this can be checked.
+
+```{r}
+knitr::kable(head(data, 4))
+```
+
+| Column | Meaning | Values |
+|---|---|---|
+| `Id` | number of the participant | 1 to `r max(data$Id)` |
+| `Group` | the tablet | `r paste(levels(data$Group), collapse = ", ")` |
+| `HeartAttack` | heart attack during the study | `r paste(levels(data$HeartAttack), collapse = ", ")` |
+| `Smoker` | smoker | `r paste(levels(data$Smoker), collapse = ", ")` |
+| `Age` | age in years | `r min(data$Age)` to `r max(data$Age)` |
+
+## Quality
+
+`load_data()` stops if a value is missing or unknown, or if a participant appears twice. The file passes: `r sum(is.na(data))` missing
+values, `r sum(duplicated(data$Id))` repeated numbers.
+
+## Are the groups comparable?
+
+If the tablets were given out at random, both groups should have about the same age and the same share of smokers.
+
+```{r}
+balance <- data.frame(
+  Group = levels(data$Group),
+  Men = as.vector(table(data$Group)),
+  Smokers = percent(unlist(counts$balance$smokers)[levels(data$Group)]),
+  `Mean age` = sprintf("%.2f", tapply(data$Age, data$Group, mean)), check.names = FALSE)
+knitr::kable(balance, row.names = FALSE, align = "lrrr")
+```
+
+- **Age** matches (chi-squared test: p = `r sprintf("%.2f", counts$balance$p_age)`).
+- **Smoking does not**: the placebo group has far more smokers (p = `r sprintf("%.0e", counts$balance$p_smoking)`). Groups of this size
+  that are formed at random practically never differ so much. So the description of the study and the data do not fit together.
+
+This matters, because smokers have more heart attacks (next section). A direct comparison gives aspirin some credit that belongs to the
+lower number of smokers. That is why the main result is adjusted for smoking.
+
+## How many men had a heart attack?
+
+```{r}
+rates <- function(name, parts) {
+  data.frame(` ` = name, Level = names(parts), Men = sapply(parts, `[[`, "n"),
+             `Heart attacks` = sapply(parts, `[[`, "attacks"), Share = percent(sapply(parts, `[[`, "rate"), 2), check.names = FALSE)
+}
+knitr::kable(rbind(rates("Group", counts$by_group), rates("Smoker", counts$by_smoking), rates("Age", counts$by_age)),
+             row.names = FALSE, align = "llrrr")
+```
+
+- Smokers have `r sprintf("%.1f", counts$by_smoking$Yes$rate / counts$by_smoking$No$rate)` times the risk of non-smokers.
+- Between `r min(data$Age)` and `r max(data$Age)` years, the share shows no sign of depending on age
+  (chi-squared test: p = `r sprintf("%.2f", counts$p_attacks_by_age)`).
+
+```{r rates, fig.width = 8.5, fig.height = 3.4, fig.cap = "Share of men with a heart attack in both groups, by smoking and by age"}
+plot_rates(group_rates(data))
+```
+
+In every part of the data, fewer men with aspirin had a heart attack.
+
+## Limits of the data
+
+- The source is unknown. The numbers are course data, not medical evidence.
+- The groups differ in smoking, so they may also differ in things that were not recorded, for example blood pressure or diet.
+- Only men aged `r min(data$Age)` to `r max(data$Age)`.
+- Nothing about side effects. Aspirin can cause bleeding, and without these data nobody can say whether taking it is worth it.

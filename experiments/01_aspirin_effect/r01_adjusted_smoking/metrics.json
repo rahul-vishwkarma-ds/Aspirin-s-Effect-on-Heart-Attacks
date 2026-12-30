@@ -1,0 +1,71 @@
+{
+  "risk_ratio": {
+    "estimate": 0.463810146299471,
+    "low": 0.399296808234956,
+    "high": 0.538746735194926
+  },
+  "odds_ratio": {
+    "estimate": 0.448129144296778,
+    "low": 0.3831093684059,
+    "high": 0.524183814151463
+  },
+  "risks": {
+    "aspirin": 0.0249966840842828,
+    "placebo": 0.0535518206149047,
+    "difference": {
+      "estimate": 0.0285551365306219,
+      "low": 0.0231394811369682,
+      "high": 0.0339707919242756
+    },
+    "needed_to_treat": {
+      "estimate": 35.0199691368179,
+      "low": 29.4370529315037,
+      "high": 43.2161807812698
+    }
+  },
+  "test": {
+    "name": "mantel_haenszel",
+    "statistic": 106.954115291976,
+    "df": 1,
+    "p": 4.55596632247612e-25
+  },
+  "significant": true,
+  "homogeneity": {
+    "statistic": 5.7941162761199,
+    "df": 1,
+    "p": 0.0160798954833147
+  },
+  "homogeneity_difference": {
+    "statistic": 0.772865005770321,
+    "df": 1,
+    "p": 0.379332196566766
+  },
+  "strata": [
+    {
+      "stratum": "Smoker: No",
+      "aspirin_attacks": 157,
+      "aspirin_n": 8518,
+      "placebo_attacks": 340,
+      "placebo_n": 7474,
+      "aspirin_risk": 0.0184315567034515,
+      "placebo_risk": 0.0454910355900455,
+      "difference": 0.027059478886594,
+      "risk_ratio": 0.405168984710578,
+      "low": 0.336215744381689,
+      "high": 0.488263589420238
+    },
+    {
+      "stratum": "Smoker: Yes",
+      "aspirin_attacks": 75,
+      "aspirin_n": 1469,
+      "placebo_attacks": 219,
+      "placebo_n": 2560,
+      "aspirin_risk": 0.0510551395507148,
+      "placebo_risk": 0.085546875,
+      "difference": 0.0344917354492852,
+      "risk_ratio": 0.596808937213835,
+      "low": 0.462822522902501,
+      "high": 0.769584214062419
+    }
+  ]
+}

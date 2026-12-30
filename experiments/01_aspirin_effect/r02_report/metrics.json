@@ -1,0 +1,50 @@
+{
+  "risk_ratio": {
+    "estimate": 0.416979998864355,
+    "low": 0.358703960837062,
+    "high": 0.484723723281934
+  },
+  "odds_ratio": {
+    "estimate": 0.403114223337603,
+    "low": 0.345006223996353,
+    "high": 0.471009117385652
+  },
+  "risks": {
+    "aspirin": 0.0232301992590367,
+    "placebo": 0.0557105840143512,
+    "difference": {
+      "estimate": 0.0324803847553145,
+      "low": 0.0271074820856778,
+      "high": 0.0378532874249512
+    },
+    "needed_to_treat": {
+      "estimate": 30.7878126300945,
+      "low": 26.4177847692258,
+      "high": 36.8901839292684
+    }
+  },
+  "test": {
+    "name": "pearson",
+    "statistic": 139.149443811425,
+    "df": 1,
+    "p": 4.08521236009504e-32
+  },
+  "significant": true,
+  "homogeneity": null,
+  "homogeneity_difference": null,
+  "strata": [
+    {
+      "stratum": "All",
+      "aspirin_attacks": 232,
+      "aspirin_n": 9987,
+      "placebo_attacks": 559,
+      "placebo_n": 10034,
+      "aspirin_risk": 0.0232301992590367,
+      "placebo_risk": 0.0557105840143512,
+      "difference": 0.0324803847553145,
+      "risk_ratio": 0.416979998864355,
+      "low": 0.358703960837062,
+      "high": 0.484723723281934
+    }
+  ]
+}

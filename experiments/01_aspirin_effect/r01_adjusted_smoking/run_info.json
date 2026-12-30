@@ -1,0 +1,13 @@
+{
+  "created": "2026-12-30T01:40:06",
+  "data": "data/raw/Aspirin.csv",
+  "data_md5": "e47ded9a78072ff4c73925b27af8905f",
+  "participants": 20021,
+  "git": "4c40ce9",
+  "versions": {
+    "R": "4.3.3",
+    "ggplot2": "4.0.5",
+    "jsonlite": "2.1.0",
+    "yaml": "2.3.12"
+  }
+}

@@ -1,0 +1,6 @@
+# The analysis. Read by read_settings("analysis"). The defaults are the main result.
+
+adjust_for: [Smoker]     # columns whose groups are compared separately: Smoker, Age; [] = no adjustment
+test: mantel_haenszel    # mantel_haenszel, or pearson: the chi-squared test of the first report, only without adjustment
+alpha: 0.05              # limit of the p-value, two-sided
+level: 0.95              # of the confidence intervals

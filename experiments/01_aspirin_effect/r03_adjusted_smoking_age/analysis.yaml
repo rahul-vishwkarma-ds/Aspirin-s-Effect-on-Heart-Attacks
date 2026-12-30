@@ -1,0 +1,6 @@
+adjust_for:
+- Smoker
+- Age
+test: mantel_haenszel
+alpha: 0.05
+level: 0.95
