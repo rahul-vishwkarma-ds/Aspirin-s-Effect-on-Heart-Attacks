@@ -16,4 +16,4 @@ tablets were given out at random. No source is named, so this cannot be checked.
 
 **Quality.** No value is missing and no participant appears twice. But the two groups do not fit the description: 14.7 % of the
 aspirin group smoke and 25.5 % of the placebo group. Groups of this size that are formed at random practically never differ so
-much (chi-squared test: p = 7e-81). In age, the groups match (p = 0.68). Side effects of aspirin were not recorded.
+much (chi-squared test: p = 5e-81). In age, the groups match (p = 0.68). Side effects of aspirin were not recorded.

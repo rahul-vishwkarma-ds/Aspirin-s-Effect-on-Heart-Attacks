@@ -43,7 +43,7 @@ and be able to run it.
 ## What is wrong or missing in the report
 
 1. **The groups are not comparable.** 14.7 % of the aspirin group smoke, 25.5 % of the placebo group. Random allocation, as
-   the assignment describes it, would practically never give this (chi-squared test: p = 7e-81). The report does not mention it.
+   the assignment describes it, would practically never give this (chi-squared test: p = 5e-81). The report does not mention it.
 2. **The rates by smoking are wrong**: 7.87 % and 3.29 % instead of 7.30 % and 3.11 %. 7.87 % is 294 / 3735, divided by the
    smokers *without* a heart attack.
 3. **The text gives the interval of the odds ratio, [0.345, 0.471], for the risk ratio.** Its Table 2 is right: [0.359, 0.485].

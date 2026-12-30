@@ -17,7 +17,7 @@ The scripts look for the data in `data/raw_data/`; the file is now in `data/raw/
 ## What is wrong or missing in the report
 
 1. **The two groups are not comparable.** 14.7 % of the aspirin group smoke, but 25.5 % of the placebo group. Smokers have more
-   heart attacks, so aspirin looks better than it is. The report does not mention this.
+   heart attacks, so a part of the difference comes from smoking. The report does not mention this.
 2. **The rates for smokers and non-smokers are wrong**: 7.87 % and 3.29 % instead of 7.30 % and 3.11 %. The 7.87 % is 294 / 3735,
    divided by the smokers without a heart attack.
 3. **The text gives the interval of the odds ratio, 0.345 to 0.471, for the risk ratio.** Table 2 is right: 0.359 to 0.485.
