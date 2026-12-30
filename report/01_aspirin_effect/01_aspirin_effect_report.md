@@ -47,7 +47,7 @@ Risk with aspirin divided by risk with placebo, with 95 % intervals. Left of the
 
 **Smoking explains only a small part of the difference.** Smokers have 2.3 times the risk of non-smokers (7.30 % against 3.11 %), and the aspirin group has fewer of them. So the direct comparison of the first report favours aspirin: its risk ratio is 0.42 instead of 0.46.
 
-**Age changes nothing.** Adjusted for smoking and age, the risk ratio is 0.463 instead of 0.464. Both groups have the same ages, and between 61 and 65 years the share of heart attacks does not depend on age (p = 0.94).
+**Age changes nothing.** Adjusted for smoking and age, the risk ratio is 0.463 instead of 0.464. Both groups have the same ages, and between 61 and 65 years the share of heart attacks shows no sign of depending on age (p = 0.94).
 
 **Is it worth taking aspirin? The data answer only half of this question.** If the difference comes from aspirin, about 35 men (29 to 43) have to take it for five years to avoid one heart attack. The other half is missing: aspirin can cause bleeding, and side effects were not recorded.
 
@@ -66,9 +66,9 @@ What the adjustment does, what was corrected, and what the data cannot say
 
 Share of men with a heart attack in each group. Both parts have the same axis.
 
-**"Adjusted" does not change the data.** No participant is removed or weighted by hand. Both rows of the table are compared by themselves and then averaged, so a smoker is never compared with a non-smoker.
+**"Adjusted" does not change the data.** No participant is removed. The risk ratio is calculated for each row of the table, and the two are combined into one, so a smoker is never compared with a non-smoker. Non-smokers count more, because there are more of them.
 
-**Relative to their risk, smokers benefit less; per 100 men, a little more.** The risk ratios 0.41 and 0.60 differ (p = 0.016). But smokers start from a higher risk, so there are 3.4 fewer attacks per 100 smokers and 2.7 per 100 non-smokers. The adjusted risk ratio is an average of both.
+**Relative to their risk, the difference is smaller for smokers; per 100 men, it is about the same.** The risk ratios 0.41 and 0.60 differ (p = 0.016). But smokers start from a higher risk: with aspirin there were 3.4 fewer attacks per 100 smokers and 2.7 fewer per 100 non-smokers. This gap can be chance (p = 0.38).
 
 ## What changed since the first report
 
@@ -78,7 +78,7 @@ Share of men with a heart attack in each group. Both parts have the same axis.
 
 **Missing parts.** The table of aspirin and heart attacks was missing, the effect of age was not tested, and the question whether aspirin is worth it was not answered.
 
-**Unclear parts.** The bar charts showed shares of all participants instead of rates. The confidence interval was explained as a range with a 95 % probability; the 95 % belong to the method, not to one interval.
+**Unclear parts.** The bar charts showed shares of all participants instead of rates. The confidence interval was explained as a range that holds the true value with a probability of 95 %. The 95 % belong to the method: it gives an interval with the true value in 95 % of repeated studies.
 
 **The results of the report are reproduced:** risk ratio 0.417, odds ratio 0.403, chi-squared statistic 139.15.
 

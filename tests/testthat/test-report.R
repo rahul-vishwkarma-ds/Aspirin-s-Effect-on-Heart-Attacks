@@ -33,3 +33,23 @@ test_that("every number with a decimal point in the results of the README is in 
   expect_gt(length(numbers(results)), 20)
   expect_equal(setdiff(numbers(results), numbers(read_text(report_file("md")))), character(0))
 })
+
+test_that("the results table of the README shows the records", {
+  main <- read_run(file.path(experiment, "r01_adjusted_smoking"))$metrics
+  report <- read_run(file.path(experiment, "r02_report"))$metrics
+  whole <- function(m) {
+    c(interval(m$risk_ratio), interval(m$odds_ratio), percent(m$risks$aspirin, 2), percent(m$risks$placebo, 2),
+      interval(m$risks$needed_to_treat, 0))
+  }
+  part <- function(i) {
+    s <- main$strata[i, ]
+    c(interval(list(estimate = s$risk_ratio, low = s$low, high = s$high)), "", percent(s$aspirin_risk, 2), percent(s$placebo_risk, 2), "")
+  }
+  expected <- list("Adjusted for smoking" = whole(main), "Non-smokers only" = part(1), "Smokers only" = part(2),
+                   "First report, not adjusted" = whole(report))
+  lines <- gsub("*", "", readLines(file.path(project_root(), "README.md"), encoding = "UTF-8"), fixed = TRUE)
+  for (name in names(expected)) {
+    row <- trimws(strsplit(grep(paste0("^\\| ", name, " \\|"), lines, value = TRUE), "|", fixed = TRUE)[[1]])
+    expect_equal(c(row, "")[3:7], expected[[name]], info = name)
+  }
+})

@@ -69,7 +69,7 @@ knitr::kable(rbind(rates("Group", counts$by_group), rates("Smoker", counts$by_sm
 ```
 
 - Smokers have `r sprintf("%.1f", counts$by_smoking$Yes$rate / counts$by_smoking$No$rate)` times the risk of non-smokers.
-- Between `r min(data$Age)` and `r max(data$Age)` years, age makes no visible difference
+- Between `r min(data$Age)` and `r max(data$Age)` years, the share shows no sign of depending on age
   (chi-squared test: p = `r sprintf("%.2f", counts$p_attacks_by_age)`).
 
 ```{r rates, fig.width = 8.5, fig.height = 3.4, fig.cap = "Share of men with a heart attack in both groups, by smoking and by age"}

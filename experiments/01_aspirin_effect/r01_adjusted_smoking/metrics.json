@@ -35,6 +35,11 @@
     "df": 1,
     "p": 0.0160798954833147
   },
+  "homogeneity_difference": {
+    "statistic": 0.772865005770321,
+    "df": 1,
+    "p": 0.379332196566766
+  },
   "strata": [
     {
       "stratum": "Smoker: No",

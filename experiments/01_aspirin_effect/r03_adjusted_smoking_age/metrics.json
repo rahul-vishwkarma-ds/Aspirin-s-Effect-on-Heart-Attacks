@@ -35,6 +35,11 @@
     "df": 9,
     "p": 0.155367723186631
   },
+  "homogeneity_difference": {
+    "statistic": 6.85826678363653,
+    "df": 9,
+    "p": 0.651873073208766
+  },
   "strata": [
     {
       "stratum": "Smoker: No, Age: 61",

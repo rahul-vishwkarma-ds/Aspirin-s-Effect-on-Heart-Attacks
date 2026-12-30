@@ -83,14 +83,15 @@ when some parts are small. So `r sprintf("%.3f", main$risk_ratio$estimate)` is n
 Without the adjustment, aspirin looks a little better, because fewer men in the aspirin group smoke:
 `r sprintf("%.2f", runs$r02_report$risk_ratio$estimate)` instead of `r sprintf("%.2f", main$risk_ratio$estimate)`.
 
-## Does aspirin help smokers as much as non-smokers?
+## Is the difference the same for smokers and non-smokers?
 
-- **Relative**: less. The risk ratio is `r sprintf("%.2f", strata$risk_ratio[2])` for smokers and
+- **Relative to their risk**: smaller for smokers. The risk ratio is `r sprintf("%.2f", strata$risk_ratio[2])` for smokers and
   `r sprintf("%.2f", strata$risk_ratio[1])` for non-smokers (test for equal ratios: p = `r sprintf("%.3f", main$homogeneity$p)`).
-- **Absolute**: a little more. Smokers have a higher risk, so the smaller relative effect still avoids more attacks:
-  `r sprintf("%.1f", 100 * strata$difference[2])` against `r sprintf("%.1f", 100 * strata$difference[1])` per 100 men.
+- **Per 100 men**: about the same. Smokers have a higher risk, so with aspirin there were `r sprintf("%.1f", 100 * strata$difference[2])` fewer
+  attacks per 100 smokers and `r sprintf("%.1f", 100 * strata$difference[1])` fewer per 100 non-smokers. This gap can be chance (test for equal
+  differences: p = `r sprintf("%.2f", main$homogeneity_difference$p)`).
 
-The adjusted risk ratio is an average of both parts.
+The adjusted risk ratio lies between both parts, closer to the non-smokers, because there are more of them.
 
 ## Does age change anything?
 

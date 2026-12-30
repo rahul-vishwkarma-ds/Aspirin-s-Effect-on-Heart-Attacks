@@ -101,7 +101,7 @@ knitr::kable(rbind(rates("Group", counts$by_group), rates("Smoker", counts$by_sm
 |Age    |65      |  3981|           152| 3.82 %|
 
 - Smokers have 2.3 times the risk of non-smokers.
-- Between 61 and 65 years, age makes no visible difference
+- Between 61 and 65 years, the share shows no sign of depending on age
   (chi-squared test: p = 0.94).
 
 

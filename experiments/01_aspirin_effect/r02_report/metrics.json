@@ -31,6 +31,7 @@
   },
   "significant": true,
   "homogeneity": null,
+  "homogeneity_difference": null,
   "strata": [
     {
       "stratum": "All",

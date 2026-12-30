@@ -9,7 +9,7 @@ use the project; the regression tests compare the package with the numbers of th
 | `manuscript/` | Its LaTeX source |
 | `Rmd/exploratory_analysis.Rmd` | The notebook of the report |
 | `R/`, `scripts/`, `output/figures/` | The analysis as a script, with its figures (September 2026) |
-| `cleaned_aspirin_data.csv` | The data with other names for the columns and values, otherwise the same |
+| `cleaned_aspirin_data.csv` | The data without the column `Id` and with other names for columns and values, otherwise the same |
 | `dataset_description.md`, `README_original.md` | The first descriptions of the data and the repository |
 
 The scripts look for the data in `data/raw_data/`; the file is now in `data/raw/`.

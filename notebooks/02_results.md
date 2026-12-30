@@ -108,14 +108,15 @@ when some parts are small. So 0.464 is not exactly the quotient of the two risks
 Without the adjustment, aspirin looks a little better, because fewer men in the aspirin group smoke:
 0.42 instead of 0.46.
 
-## Does aspirin help smokers as much as non-smokers?
+## Is the difference the same for smokers and non-smokers?
 
-- **Relative**: less. The risk ratio is 0.60 for smokers and
+- **Relative to their risk**: smaller for smokers. The risk ratio is 0.60 for smokers and
   0.41 for non-smokers (test for equal ratios: p = 0.016).
-- **Absolute**: a little more. Smokers have a higher risk, so the smaller relative effect still avoids more attacks:
-  3.4 against 2.7 per 100 men.
+- **Per 100 men**: about the same. Smokers have a higher risk, so with aspirin there were 3.4 fewer
+  attacks per 100 smokers and 2.7 fewer per 100 non-smokers. This gap can be chance (test for equal
+  differences: p = 0.38).
 
-The adjusted risk ratio is an average of both parts.
+The adjusted risk ratio lies between both parts, closer to the non-smokers, because there are more of them.
 
 ## Does age change anything?
 

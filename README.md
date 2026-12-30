@@ -27,12 +27,14 @@ In brackets: 95 % confidence intervals. The risk ratio is the risk with aspirin 
 
 - **Men with aspirin had fewer heart attacks, also when smoking is taken into account.** The adjusted risk ratio of 0.46 means a risk
   that is 54 % lower (Mantel-Haenszel test: p = 5e-25).
-- **"Adjusted for smoking" does not change the data.** No participant is removed. Smokers and non-smokers are compared by themselves,
-  and the two results are averaged ([step by step](notebooks/02_results.md#what-adjusted-for-smoking-means)).
+- **"Adjusted for smoking" does not change the data.** No participant is removed. The risk ratio is calculated for smokers and for
+  non-smokers, and the two are combined into one ([step by step](notebooks/02_results.md#what-adjusted-for-smoking-means)).
+  Non-smokers count more, because there are more of them.
 - **The adjustment is needed.** 14.7 % of the aspirin group smoke, but 25.5 % of the placebo group, and smokers have 2.3 times the
   risk of non-smokers. A direct comparison counts this as an effect of aspirin.
-- **Relative to their risk, smokers benefit less; per 100 men, a little more.** Their risk ratio is 0.60 against 0.41 (p = 0.016 for the
-  difference). But they start from a higher risk: 3.4 fewer attacks per 100 smokers, 2.7 per 100 non-smokers.
+- **Relative to their risk, the difference is smaller for smokers; per 100 men, it is about the same.** The risk ratios 0.60 and 0.41
+  differ (p = 0.016). But smokers start from a higher risk: with aspirin there were 3.4 fewer attacks per 100 smokers and 2.7 fewer per
+  100 non-smokers. This gap can be chance (p = 0.38).
 - **Age changes nothing.** Adjusted for smoking and age, the risk ratio is 0.463 instead of 0.464.
 
 ![Share of men with a heart attack in each group](report/figures/rates.png)
@@ -62,7 +64,8 @@ chi-squared statistic 139.15. Nine things were wrong or missing:
 4. **The table of aspirin and heart attacks was missing**; a table of smoking and heart attacks stood in its place.
 5. **The bar charts showed shares of all participants**, so the groups could not be compared by eye. Now they show the rate in each group.
 6. **That age has no influence was not tested.** The test agrees (p = 0.94).
-7. **The confidence interval was explained as a range with a 95 % probability.** The 95 % belong to the method, not to one interval.
+7. **The confidence interval was explained as a range that holds the true value with a probability of 95 %.** The 95 % belong to the
+   method: it gives an interval with the true value in 95 % of repeated studies.
 8. **The question whether aspirin is worth it was not answered**, see above.
 9. **The notebook stopped with an error** in the part on smoking, because of a wrong name.
 
