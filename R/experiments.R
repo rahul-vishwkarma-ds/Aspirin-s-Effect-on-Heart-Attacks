@@ -11,6 +11,7 @@
 #
 #   analysis.yaml    the settings that were used
 #   metrics.json     all results
+#   risk_ratios.png  the result and its strata
 #   run_info.json    time, data file, git commit, versions; written last, so a run with this file is finished
 
 PACKAGES <- c("ggplot2", "jsonlite", "yaml")
@@ -61,6 +62,8 @@ run_analysis <- function(folder, settings, data = load_data()) {
   dir.create(folder, recursive = TRUE, showWarnings = FALSE)
   write_settings(settings, file.path(folder, "analysis.yaml"))
   write_json(metrics, file.path(folder, "metrics.json"))
+  rows <- risk_ratio_rows(metrics)
+  save_figure(plot_risk_ratios(rows), file.path(folder, "risk_ratios.png"), width = 8, height = 1.2 + 0.3 * nrow(rows))
   write_json(run_info(nrow(data)), file.path(folder, "run_info.json"))
   invisible(metrics)
 }

@@ -43,6 +43,7 @@ test_that("a run records settings, metrics, data, code and versions", {
   expect_identical(run$info$data_md5, unname(tools::md5sum(read_settings("paths")$data)))
   expect_match(run$info$git, "^[0-9a-f]{7,}(-dirty)?$|^unknown$")
   expect_true(all(c("R", "jsonlite", "yaml") %in% names(run$info$versions)))
+  expect_true(file.exists(file.path(folder, "risk_ratios.png")))
 })
 
 test_that("results with other settings stop the plan and are not overwritten", {
