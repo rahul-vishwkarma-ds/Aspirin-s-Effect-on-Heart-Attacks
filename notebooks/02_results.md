@@ -51,7 +51,7 @@ In brackets: 95 % confidence intervals.
   means a risk that is 54 % lower.
 - **Odds ratio**: the same comparison with odds (men with a heart attack divided by men without). It is close to the risk ratio here,
   because heart attacks are rare.
-- **Needed to treat**: how many men have to take aspirin for five years for one heart attack less.
+- **Needed to treat**: how many men have to take aspirin for five years to avoid one heart attack.
 - **p**: test of "aspirin makes no difference"; Mantel-Haenszel for the adjusted runs, Pearson's chi-squared test for the report.
 
 
@@ -138,4 +138,4 @@ The report of 2024 compares the two groups directly. The run `r02_report` gives 
 ## Is it worth taking aspirin?
 
 The data answer only half of the question. If the difference comes from aspirin, about 35 men
-have to take it for five years for one heart attack less. Whether that is worth it depends on the side effects, and these were not recorded.
+have to take it for five years to avoid one heart attack. Whether that is worth it depends on the side effects, and these were not recorded.

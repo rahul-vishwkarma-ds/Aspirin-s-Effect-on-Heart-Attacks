@@ -79,7 +79,7 @@ odds_ratio <- function(strata, level) {
 }
 
 #' The risks if both groups had the same mixture of strata, namely that of all participants; their difference; and
-#' how many people have to take aspirin for one heart attack less. That number has no interval if the difference may
+#' how many people have to take aspirin to avoid one heart attack. That number has no interval if the difference may
 #' be zero, and does not exist if the risk is not lower with aspirin.
 standardized_risks <- function(strata, level) {
   s <- comparable(strata)

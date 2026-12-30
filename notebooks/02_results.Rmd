@@ -43,7 +43,7 @@ In brackets: 95 % confidence intervals.
   means a risk that is `r sprintf("%.0f", 100 * (1 - main$risk_ratio$estimate))` % lower.
 - **Odds ratio**: the same comparison with odds (men with a heart attack divided by men without). It is close to the risk ratio here,
   because heart attacks are rare.
-- **Needed to treat**: how many men have to take aspirin for five years for one heart attack less.
+- **Needed to treat**: how many men have to take aspirin for five years to avoid one heart attack.
 - **p**: test of "aspirin makes no difference"; Mantel-Haenszel for the adjusted runs, Pearson's chi-squared test for the report.
 
 ```{r risk_ratios, fig.width = 8.5, fig.height = 2.4, fig.cap = "Risk ratios with 95 % intervals"}
@@ -110,4 +110,4 @@ The report of 2024 compares the two groups directly. The run `r02_report` gives 
 ## Is it worth taking aspirin?
 
 The data answer only half of the question. If the difference comes from aspirin, about `r round(main$risks$needed_to_treat$estimate)` men
-have to take it for five years for one heart attack less. Whether that is worth it depends on the side effects, and these were not recorded.
+have to take it for five years to avoid one heart attack. Whether that is worth it depends on the side effects, and these were not recorded.
