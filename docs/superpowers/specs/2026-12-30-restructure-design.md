@@ -1,6 +1,6 @@
 # Restructure of Aspirin's Effect on Heart Attacks: design
 
-Date: 2026-12-30. Branch: `restructure`. Status: waiting for the owner's approval.
+Date: 2026-12-30. Branch: `restructure`. Status: approved by the owner on 2026-12-30.
 
 Items marked **(my call)** were decided by Claude while writing, not by the owner.
 
@@ -149,7 +149,7 @@ as on the title page; lecturers Prof. Dr. Paul Bürkner, Dr. Daniel Habermann an
 Moved with `git mv`: `Rmd/`, `R/`, `scripts/`, `manuscript/`, `output/`, `data/metadata/`, the cleaned data file and the old
 README (as `README_original.md`). `archive/README.md` lists the files and the errors above.
 
-Removed **(needs the owner's approval)**: the two folders that git does not track, `analysis/` and `reports/`. All their files
+Removed (approved by the owner): the two folders that git does not track, `analysis/` and `reports/`. All their files
 are in the git history. The report and assignment are second copies, the notebook differs from the one in `Rmd/` only in the
 path of the data and line endings, and `project_2_eng.pdf` is the assignment of the ants project.
 
