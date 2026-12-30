@@ -1,0 +1,10 @@
+# What decides: the risk ratio of r01 and its test, two-sided, with the limit of configs/analysis.yaml.
+# The results of all three runs were known when this plan was written: the course project is from 2024, and the
+# adjusted numbers were tried while the new version was designed. So this is a corrected analysis, not a prediction.
+statement: >-
+  Men who take aspirin have a lower risk of a heart attack than men who take a placebo, also when smoking is taken
+  into account.
+runs:
+  r01_adjusted_smoking: {adjust_for: [Smoker]}                # main result
+  r02_report: {adjust_for: [], test: pearson}                 # as in the report of 2024
+  r03_adjusted_smoking_age: {adjust_for: [Smoker, Age]}       # check: does age change anything?
